@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Jecco Reyes — technical support and customer experience professional in Taytay, Rizal.">
+    <meta name="theme-color" content="#08090b">
+    <title>{{ data.page_title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}">
+    <script defer src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="particle-field" aria-hidden="true">
+        {% for particle in range(12) %}<span class="particle"></span>{% endfor %}
+    </div>
+
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Main navigation">
+            <a class="brand" href="#top"><span class="brand-glyph">◆</span>{{ data.name }}</a>
+            <div class="site-nav">
+                <a href="#about">About</a>
+                <a href="#work">Portfolio</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+            </div>
+            <a class="nav-contact" href="mailto:{{ data.email }}">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-content">
+                <div class="profile-wrap" data-reveal>
+                    <div class="profile-orbit profile-orbit-one"></div>
+                    <div class="profile-orbit profile-orbit-two"></div>
+                    <img class="profile-picture" src="{{ url_for('static', filename='jecco-reyes-profile.png') }}" alt="Portrait of Jecco Reyes" width="142" height="142" fetchpriority="high">
+                    <span class="profile-spark spark-one" aria-hidden="true">✦</span>
+                    <span class="profile-spark spark-two" aria-hidden="true">✧</span>
+                </div>
+                <p class="hero-intro" data-reveal>Hi, I’m <span>{{ data.name }}</span></p>
+                <p class="hero-eyebrow" data-reveal>{{ data.hero_eyebrow }}</p>
+                <h1 data-reveal data-reveal-delay="100">
+                    <span class="typing-text" id="typing-text" data-phrases='{{ data.hero_roles | tojson }}'></span>
+                </h1>
+                <div class="hero-badge" data-reveal data-reveal-delay="180">
+                    <span class="badge-pulse"></span> PEOPLE-FIRST SUPPORT & OPERATIONS
+                </div>
+                <p class="hero-description" data-reveal data-reveal-delay="220">{{ data.hero_description }}</p>
+                <div class="hero-actions" data-reveal data-reveal-delay="280">
+                    <a class="button button-primary" href="/resume" target="_blank" rel="noopener noreferrer">
+                        View résumé <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button button-quiet" href="#work">Explore my portfolio <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="contact-info" data-reveal data-reveal-delay="340">
+                    <a class="contact-chip" href="mailto:{{ data.email }}"><span aria-hidden="true">✉</span>{{ data.email }}</a>
+                    <a class="contact-chip" href="tel:{{ data.phone }}"><span aria-hidden="true">⌕</span>{{ data.phone }}</a>
+                    <span class="contact-chip"><span aria-hidden="true">⌖</span>{{ data.location }}</span>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#about"><span></span>SCROLL TO EXPLORE</a>
+        </section>
+
+        <div class="content-shell">
+            {% include 'sections/about.html' %}
+            {% include 'sections/work.html' %}
+            {% include 'sections/experience.html' %}
+            {% include 'sections/skills.html' %}
+            {% include 'sections/education.html' %}
+        </div>
+
+        <section class="contact-section" id="contact" data-reveal>
+            <div class="contact-glow" aria-hidden="true"></div>
+            <p class="section-kicker">HAVE A QUESTION OR OPPORTUNITY?</p>
+            <h2>Let’s make the next step <span>clear.</span></h2>
+            <p class="contact-description">I’d be glad to hear from you.</p>
+            <a class="button button-primary" href="mailto:{{ data.email }}">Get in touch <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="#top">◆ {{ data.name }}</a>
+        <span>© 2026 {{ data.name }} · Crafted with care</span>
+        <a class="back-to-top" href="#top">Back to top ↑</a>
+    </footer>
+</body>
+</html>

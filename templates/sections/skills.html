@@ -1,0 +1,17 @@
+<section class="content-section skills-section" id="skills">
+    <div class="section-heading" data-reveal>
+        <p class="section-kicker">04 / WHAT I BRING</p>
+        <h2 class="section-title">A practical mix of <span>people and tech.</span></h2>
+    </div>
+    <div class="skills-grid">
+        {% for group in data.skills %}
+        <article class="skill-card glass-panel" data-reveal data-reveal-delay="{{ loop.index0 * 100 }}">
+            <div class="skill-card-top"><span>0{{ loop.index }}</span><i aria-hidden="true">✦</i></div>
+            <h3>{{ group.category }}</h3>
+            <div class="skill-tags">
+                {% for item in group['items'] %}<span class="skill-tag">{{ item }}</span>{% endfor %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

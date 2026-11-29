@@ -1,0 +1,39 @@
+<section class="content-section work-section" id="work">
+    <div class="section-heading section-heading-row" data-reveal>
+        <div>
+            <p class="section-kicker">02 / SELECTED EXPERIENCE</p>
+            <h2 class="section-title">Different roles.<br><span>One thoughtful approach.</span></h2>
+        </div>
+        <p class="section-aside">A portfolio of the people, problems, and details behind my work.</p>
+    </div>
+    <div class="work-grid">
+        {% for item in data.portfolio_work %}
+        <article class="work-card work-{{ item.visual }} glass-panel" data-reveal data-reveal-delay="{{ loop.index0 * 100 }}">
+            <div class="work-card-top">
+                <span class="work-number">{{ item.number }}</span>
+                <span class="work-period">{{ item.period }}</span>
+            </div>
+            <div class="work-visual" aria-hidden="true">
+                {% if item.visual == 'support' %}
+                <div class="visual-symbol support-symbol"><span>?</span><i>!</i><b>✓</b></div>
+                {% elif item.visual == 'service' %}
+                <div class="visual-symbol service-symbol"><span>01</span><i></i><span>02</span><i></i><span>03</span></div>
+                {% elif item.visual == 'moderation' %}
+                <div class="visual-symbol moderation-symbol"><span>✦</span><i></i><i></i><i></i><b>✓</b></div>
+                {% else %}
+                <div class="visual-symbol quality-symbol"><span>Q</span><i>✓</i></div>
+                {% endif %}
+                <span class="visual-ring visual-ring-one"></span>
+                <span class="visual-ring visual-ring-two"></span>
+                <span class="visual-caption">{{ item.category }}</span>
+            </div>
+            <p class="work-company">{{ item.company }} <span>·</span> {{ item.role }}</p>
+            <h3>{{ item.title }}</h3>
+            <p class="work-description">{{ item.description }}</p>
+            <div class="work-tags">
+                {% for skill in item.skills %}<span>{{ skill }}</span>{% endfor %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

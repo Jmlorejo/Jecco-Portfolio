@@ -1,0 +1,36 @@
+<section class="content-section about-section" id="about">
+    <div class="section-heading" data-reveal>
+        <p class="section-kicker">01 / A LITTLE ABOUT ME</p>
+        <h2 class="section-title">Good support starts with <span>understanding.</span></h2>
+    </div>
+    <div class="about-layout">
+        <div class="about-copy glass-panel" data-reveal>
+            <p class="about-lead">{{ data.about.summary }}</p>
+            <p>{{ data.about.detail }}</p>
+            <div class="about-location"><span aria-hidden="true">⌖</span> Based in {{ data.location }}</div>
+        </div>
+        <div class="about-principles">
+            {% for principle in data.about.principles %}
+            <article class="principle-card glass-panel" data-reveal data-reveal-delay="{{ loop.index0 * 100 }}">
+                <span class="principle-number">{{ principle.number }}</span>
+                <div>
+                    <h3>{{ principle.title }}</h3>
+                    <p>{{ principle.description }}</p>
+                </div>
+                <span class="principle-mark" aria-hidden="true">✦</span>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="about-stats" data-reveal>
+        <div class="stat-card glass-panel">
+            <strong>{{ data.experience | length }}</strong><span>Professional roles</span>
+        </div>
+        <div class="stat-card glass-panel">
+            <strong>4</strong><span>Different work environments</span>
+        </div>
+        <div class="stat-card glass-panel">
+            <strong>BSIT</strong><span>Information Technology</span>
+        </div>
+    </div>
+</section>
